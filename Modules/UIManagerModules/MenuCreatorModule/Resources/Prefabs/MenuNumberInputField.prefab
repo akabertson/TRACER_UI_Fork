@@ -219,6 +219,7 @@ GameObject:
   - component: {fileID: 963470752331660025}
   - component: {fileID: 963470752331660024}
   - component: {fileID: 963470752331660031}
+  - component: {fileID: 740373764405468885}
   - component: {fileID: 4967077087711115697}
   - component: {fileID: 5541624781401370686}
   m_Layer: 5
@@ -387,6 +388,20 @@ MonoBehaviour:
   isAlert: 0
   m_InputValidator: {fileID: 0}
   m_ShouldActivateOnSelect: 1
+--- !u!114 &740373764405468885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 963470752331660029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e922c61270c394489d4fd2c8109926f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.NumberInputView
+  m_inputField: {fileID: 963470752331660031}
+  m_dragUpdate: {fileID: 4967077087711115697}
 --- !u!114 &4967077087711115697
 MonoBehaviour:
   m_ObjectHideFlags: 0

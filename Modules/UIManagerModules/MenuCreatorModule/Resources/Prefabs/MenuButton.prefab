@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3928980204314644742}
   - component: {fileID: 5845875091958611808}
   - component: {fileID: 7182680654842449938}
+  - component: {fileID: 4281865666321938742}
   - component: {fileID: 6650752798013597849}
   - component: {fileID: 1964777855279073871}
   m_Layer: 5
@@ -123,6 +124,20 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &4281865666321938742
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4462727805741036926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25ec41a16db267e45a4a5e58332e2b26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.ButtonView
+  m_button: {fileID: 7182680654842449938}
+  m_label: {fileID: 5371106116036275605}
 --- !u!114 &6650752798013597849
 MonoBehaviour:
   m_ObjectHideFlags: 0

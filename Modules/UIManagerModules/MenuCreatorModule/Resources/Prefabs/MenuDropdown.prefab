@@ -566,6 +566,7 @@ GameObject:
   - component: {fileID: 3217840759760197262}
   - component: {fileID: 3217840759760197265}
   - component: {fileID: 3217840759760197264}
+  - component: {fileID: 5414758950509389701}
   - component: {fileID: 5429984218325365837}
   - component: {fileID: 2930867742526190928}
   m_Layer: 5
@@ -690,6 +691,19 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_AlphaFadeSpeed: 0.15
+--- !u!114 &5414758950509389701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3217840759760197266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e45e6372f00684b8902c168eba9ae8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.DropdownView
+  m_dropdown: {fileID: 3217840759760197264}
 --- !u!114 &5429984218325365837
 MonoBehaviour:
   m_ObjectHideFlags: 0

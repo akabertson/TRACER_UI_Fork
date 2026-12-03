@@ -141,6 +141,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4713351269305400860}
   - component: {fileID: 1824726321497410928}
+  - component: {fileID: 1940997261862781062}
   m_Layer: 5
   m_Name: MenuTextBox
   m_TagString: Untagged
@@ -176,6 +177,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2299473993681265163}
   m_CullTransparentMesh: 1
+--- !u!114 &1940997261862781062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2299473993681265163}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 827f669b6acf93347b3e90ccb5f20f7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.TextBoxView
+  m_text: {fileID: 522881025052631985}
 --- !u!1 &2521882578068376320
 GameObject:
   m_ObjectHideFlags: 0

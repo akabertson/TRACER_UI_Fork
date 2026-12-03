@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2054296154861581002}
   - component: {fileID: 2047318084108884339}
+  - component: {fileID: 1839645943552925925}
   - component: {fileID: 9001097546154847673}
   m_Layer: 5
   m_Name: MenuButtonList
@@ -83,6 +84,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1839645943552925925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4462727805741036926}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6569908c01fdd40bb04a788c900d91, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.RpcButtonView
+  m_button: {fileID: 2047318084108884339}
+  m_label: {fileID: 5371106116036275605}
+  m_icon: {fileID: 2781224535837918836}
 --- !u!114 &9001097546154847673
 MonoBehaviour:
   m_ObjectHideFlags: 0

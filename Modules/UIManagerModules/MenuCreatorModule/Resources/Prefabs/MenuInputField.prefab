@@ -325,6 +325,7 @@ GameObject:
   - component: {fileID: 393745187510927098}
   - component: {fileID: 7813318435848784217}
   - component: {fileID: 5686652549703866132}
+  - component: {fileID: 676414218240458412}
   - component: {fileID: 6297973666924301252}
   - component: {fileID: 3274871355011559140}
   m_Layer: 5
@@ -493,6 +494,19 @@ MonoBehaviour:
   isAlert: 0
   m_InputValidator: {fileID: 0}
   m_ShouldActivateOnSelect: 1
+--- !u!114 &676414218240458412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8276857813306557063}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a366f43d9a3115499bdb244523bf4be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.TextInputView
+  m_inputField: {fileID: 5686652549703866132}
 --- !u!114 &6297973666924301252
 MonoBehaviour:
   m_ObjectHideFlags: 0
