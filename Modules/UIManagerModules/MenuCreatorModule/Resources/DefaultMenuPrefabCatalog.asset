@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc195118ab1b85f4e9a3f511002513a0, type: 3}
+  m_Name: DefaultMenuPrefabCatalog
+  m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.MenuPrefabCatalog
+  m_entries:
+  - key:
+      m_type: 0
+      m_parameterType: 0
+      m_variant: 0
+    prefab: {fileID: 8866866611746394282, guid: 463d13a89ded3ed479c631ee5bbcfb1b, type: 3}
+  - key:
+      m_type: 1
+      m_parameterType: 0
+      m_variant: 0
+    prefab: {fileID: 692484562064454266, guid: 4cf9a8792ead7924398551aba14d954b, type: 3}
+  - key:
+      m_type: 2
+      m_parameterType: 0
+      m_variant: 0
+    prefab: {fileID: 87941045850084030, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
+  - key:
+      m_type: 3
+      m_parameterType: 0
+      m_variant: 0
+    prefab: {fileID: 2299473993681265163, guid: f636efd07787fd545bd631f9acfba41c, type: 3}
+  - key:
+      m_type: 4
+      m_parameterType: 0
+      m_variant: 0
+    prefab: {fileID: 2299473993681265163, guid: a36cdf80efe88804dbcaeec4822f81d8, type: 3}
+  - key:
+      m_type: 5
+      m_parameterType: 0
+      m_variant: 0
+    prefab: {fileID: 2299473993681265163, guid: 643bf42a4c5758a428a1cd226269f8d0, type: 3}
+  - key:
+      m_type: 7
+      m_parameterType: 0
+      m_variant: 0
+    prefab: {fileID: 2268065254354612708, guid: 293cbb2e15d8f6f418f16d38fea37ac2, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 2
+      m_variant: 0
+    prefab: {fileID: 2268065254354612708, guid: 8ea38ec4ea300174d94c9c8859fce9af, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 3
+      m_variant: 0
+    prefab: {fileID: 963470752331660029, guid: 0d3f62609792e7b489a125acebd13c9b, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 4
+      m_variant: 0
+    prefab: {fileID: 963470752331660029, guid: 0d3f62609792e7b489a125acebd13c9b, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 5
+      m_variant: 0
+    prefab: {fileID: 3430150049893039266, guid: 9eae472288dc8804db60d13629e7d89d, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 6
+      m_variant: 0
+    prefab: {fileID: 3430150049893039266, guid: 9eae472288dc8804db60d13629e7d89d, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 7
+      m_variant: 0
+    prefab: {fileID: 3430150049893039266, guid: 9eae472288dc8804db60d13629e7d89d, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 8
+      m_variant: 0
+    prefab: {fileID: 3430150049893039266, guid: 9eae472288dc8804db60d13629e7d89d, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 9
+      m_variant: 0
+    prefab: {fileID: 1962044032279994400, guid: fec1c3b3d39d7f442821bdad31ee0340, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 10
+      m_variant: 0
+    prefab: {fileID: 8276857813306557063, guid: 171daba26476fe24ca342ffcad95dd4f, type: 3}
+  m_forceLegacy: 0
