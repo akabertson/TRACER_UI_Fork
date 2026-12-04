@@ -25,8 +25,10 @@ if not go to https://opensource.org/licenses/MIT
 //! @brief Implementation of the MenuCreatorModule, creating UI menus based on a menuTree object.
 //! @author Simon Spielmann
 //! @author Jonas Trottnow
-//! @version 0
-//! @date 19.09.2022
+//! @author Thomas Krüger
+//! @version 1
+//! @date 03.12.2026
+//! @note changing UI behaviour for new architecture approach - implementing registry and dropping switch-case
 
 using System;
 using System.Collections.Generic;

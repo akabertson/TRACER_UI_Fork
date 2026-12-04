@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 87941045850084030, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       propertyPath: m_Name
-      value: MenuPanel (1) Variant
+      value: MenuPanel_(vSplit)
       objectReference: {fileID: 0}
     - target: {fileID: 8608826389347529114, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       propertyPath: m_Pivot.x
@@ -103,6 +103,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 87941045850084030, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       insertIndex: -1
       addedObject: {fileID: 363038985096260722}
+    - targetCorrespondingSourceObject: {fileID: 87941045850084030, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -4852610854813357143}
   m_SourcePrefab: {fileID: 100100000, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
 --- !u!1 &692484562064454266 stripped
 GameObject:
@@ -138,12 +141,26 @@ MonoBehaviour:
     m_Right: 0
     m_Top: 3
     m_Bottom: 3
-  m_ChildAlignment: 3
+  m_ChildAlignment: 4
   m_Spacing: 2
   m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 0
-  m_ChildControlWidth: 0
-  m_ChildControlHeight: 0
+  m_ChildControlWidth: 1
+  m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &-4852610854813357143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 692484562064454266}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 1
