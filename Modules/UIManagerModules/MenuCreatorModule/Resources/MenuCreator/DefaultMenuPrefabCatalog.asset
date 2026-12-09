@@ -93,4 +93,19 @@ MonoBehaviour:
       m_parameterType: 10
       m_variant: 0
     prefab: {fileID: 8276857813306557063, guid: 171daba26476fe24ca342ffcad95dd4f, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 1
+      m_variant: 0
+    prefab: {fileID: 4462727805741036926, guid: 5073ddc7a8c261549a3539b6ba7be949, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 3
+      m_variant: 1
+    prefab: {fileID: 4873844910427899159, guid: 173477ec669b72f4384c82aa3fe0e1e1, type: 3}
+  - key:
+      m_type: 6
+      m_parameterType: 11
+      m_variant: 0
+    prefab: {fileID: 3217840759760197266, guid: 03b8277a11966614ab9dad261c40c19d, type: 3}
   m_forceLegacy: 0
