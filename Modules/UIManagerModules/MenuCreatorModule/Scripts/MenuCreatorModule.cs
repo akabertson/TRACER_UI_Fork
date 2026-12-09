@@ -145,15 +145,7 @@ namespace tracer {
                 }
                 m_dynPo = DynamicParameterObject.Attach(rootPanel);
                 m_builder.SetDynamicParameterObject(m_dynPo);
-                //Image imageComponent = menuCanvas.GetComponentInChildren<Image>();
-                // the title background has no reference in MenuCanvasView, it is looked up by name as before
-                Transform titleBackground = menuCanvas.transform.Find("Panel_Menu");
-                if (titleBackground != null)
-                    titleBackground.GetComponent<Image>().color = manager.uiAppearanceSettings.colors.MenuTitleBG;
                 m_uiElements.Add(rootPanel);
-                menuTitle.font = manager.uiAppearanceSettings.defaultFont;
-                menuTitle.fontSize = manager.uiAppearanceSettings.defaultFontSize + 1;
-                menuTitle.color = manager.uiAppearanceSettings.colors.FontColor;
                 menuTitle.text = menu.caption;
                 closeButton.onClick.AddListener(() => manager.hideMenu());
 
