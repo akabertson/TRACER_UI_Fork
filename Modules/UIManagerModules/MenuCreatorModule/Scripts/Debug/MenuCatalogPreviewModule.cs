@@ -182,7 +182,7 @@ namespace tracer
                     tree.Add("Beispiel-Abschnitt", true);
                     return true;
                 case MenuItem.IType.TEXTBOX:
-                    tree.Add(MenuItem.IType.TEXTBOX, new ClassParameter<string>("Zeile 1\nZeile 2\nZeile 3", "TextBox"));
+                    tree.Add(MenuItem.IType.TEXTBOX, new ClassParameter<string>("Zeile 1\nZeile 2\nZeile 3\nZeile 4\nZeile 5\nZeile 6\nZeile 7\nZeile 8", "TextBox"));
                     return true;
                 case MenuItem.IType.IMAGE:
                     tree.Add(MenuItem.IType.IMAGE, null, DynamicImageGenerator.GenerateAbstractLandscape32x32());

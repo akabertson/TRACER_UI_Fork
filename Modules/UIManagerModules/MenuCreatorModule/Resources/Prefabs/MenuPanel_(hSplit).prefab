@@ -74,11 +74,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8608826389347529114, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 1.56834
+      value: 1.5683594
       objectReference: {fileID: 0}
     - target: {fileID: 8608826389347529114, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8608826389347529114, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -94,6 +94,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7202384619811021520, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
+    - {fileID: 5500428974725526404, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:

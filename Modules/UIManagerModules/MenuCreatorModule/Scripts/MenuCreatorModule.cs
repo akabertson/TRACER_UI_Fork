@@ -26,9 +26,9 @@ if not go to https://opensource.org/licenses/MIT
 //! @author Simon Spielmann
 //! @author Jonas Trottnow
 //! @author Thomas Krüger
-//! @version 1
-//! @date 03.12.2026
-//! @note changing UI behaviour for new architecture approach - implementing registry and dropping switch-case
+//! @version 12
+//! @date 10.12.2026
+//! @note new architecture approach - implementing null check
 
 using System;
 using System.Collections.Generic;
@@ -169,7 +169,8 @@ namespace tracer {
         //! Function to destroy all created UI elements of a menu.
         //!
         private void hideMenu(object sender, EventArgs e) {
-            m_oldMenu.visible = false;
+            if(m_oldMenu != null)
+                m_oldMenu.visible = false;
             destroyMenu();
         }
 
