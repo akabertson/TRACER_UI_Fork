@@ -193,6 +193,35 @@ namespace tracer
         //!
         public event EventHandler<EventArgs> menuDeselected;
         //!
+        //! Event emitted when a specific menu shall be hidden, in whatever region it is shown.
+        //!
+        public event EventHandler<MenuTree> menuHideRequested;
+        //!
+        //! Event emitted after a menu has been closed (close button, replaced, hideMenu, off-screen, ...).
+        //!
+        public event EventHandler<MenuTree> menuClosed;
+        //!
+        //! Event emitted when all saved window positions shall be reset.
+        //!
+        public event EventHandler<EventArgs> windowPositionsResetRequested;
+        //!
+        //! Event emitted when the ui scale factor changed (uiScale setting or orientation).
+        //!
+        public event EventHandler<float> uiScaleFactorChanged;
+
+        //!
+        //! The scale factor for canvases that follow the uiScale setting.
+        //!
+        public float uiScaleFactor
+        {
+            get
+            {
+                // 0.04f to have default uiScale at 1f, Max/Min to prevent invalid UI
+                float physicalDeviceScale = Mathf.Sqrt(Screen.width * Screen.width + Screen.height * Screen.height) / Screen.dpi / 12f;
+                return Screen.dpi * 0.04f * Mathf.Min(Mathf.Max(settings.uiScale.value, 0.4f), 3f) * physicalDeviceScale;
+            }
+        }
+        //!
         //! Event emitted when the 2D UI has been created.
         //!
         public event EventHandler<UIBehaviour> UI2DCreated;
@@ -423,6 +452,8 @@ namespace tracer
                     }
                 }
             }
+
+            uiScaleFactorChanged?.Invoke(this, uiScaleFactor);
         }
 
         //!
@@ -488,6 +519,31 @@ namespace tracer
         public void hideMenu()
         {
             menuDeselected?.Invoke(this, EventArgs.Empty);
+        }
+
+        //!
+        //! Hides the given menu, in whatever region it is shown.
+        //!
+        public void hideMenu(MenuTree menu)
+        {
+            if (menu != null)
+                menuHideRequested?.Invoke(this, menu);
+        }
+
+        //!
+        //! Called by the menu creator after a menu has been closed.
+        //!
+        public void reportMenuClosed(MenuTree menu)
+        {
+            menuClosed?.Invoke(this, menu);
+        }
+
+        //!
+        //! Resets all saved window positions (settings button).
+        //!
+        public void resetWindowPositions()
+        {
+            windowPositionsResetRequested?.Invoke(this, EventArgs.Empty);
         }
 
 
@@ -589,8 +645,10 @@ namespace tracer
             m_aboutMenu = Resources.Load("AboutMenu/AboutMenu") as GameObject;
             settingsMenu = settingsMenu.Add(MenuItem.IType.SPACE);
             ClassParameter<Action> aboutButton = new ClassParameter<Action>(showAboutMenu, "About");
+            ClassParameter<Action> resetWindowPositionsButton = new ClassParameter<Action>(resetWindowPositions, "Reset window positions");
             settingsMenu.Begin(MenuItem.IType.HSPLIT)
-                .Add(aboutButton);
+                .Add(aboutButton)
+                .Add(resetWindowPositionsButton);
             settingsMenu.End();
 
 

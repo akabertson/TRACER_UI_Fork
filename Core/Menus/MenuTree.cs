@@ -44,6 +44,21 @@ namespace tracer
         //!
         public bool scrollable = false;
         //!
+        //! Region in which the menu is shown. Default Main = behaviour as before.
+        //!
+        public MenuRegion region = MenuRegion.Main;
+        //!
+        //! Stable, unique key of the menu (e.g. "timeline"), used to persist window positions.
+        //! Empty = the caption is used as key.
+        //!
+        public string key = "";
+        //!
+        //! Optional builder for custom content instead of the Items. The parameter is the
+        //! engine specific parent of the content (Unity: UnityEngine.Transform).
+        //! Null = the Items are built as usual.
+        //!
+        public Action<object> buildCustomContent = null;
+        //!
         //! Stack for inserting new items.
         //! 
         private Stack<MenuItem> m_stack = new Stack<MenuItem>();
