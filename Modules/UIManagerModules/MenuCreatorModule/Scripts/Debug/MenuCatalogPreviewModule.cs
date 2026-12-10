@@ -62,6 +62,21 @@ namespace tracer
         private MenuPrefabCatalog m_catalog;
 
         //!
+        //! The currently shown preview menu (null if none was shown yet).
+        //!
+        private MenuTree m_previewMenu;
+
+        //!
+        //! True while the preview menu is shown.
+        //!
+        private bool m_isOpen = false;
+
+        //!
+        //! True while the preview closes the previous menu itself (that must not reset the state).
+        //!
+        private bool m_isOpening = false;
+
+        //!
         //! Constructor
         //! @param name Name of this module
         //! @param manager Reference to the manager of this module
@@ -82,8 +97,12 @@ namespace tracer
             // same catalog as the MenuCreatorModule uses
             m_catalog = Resources.Load<MenuPrefabCatalog>("MenuCreator/DefaultMenuPrefabCatalog");
 
-            m_previewButton = new MenuButton("UI-Test", ShowPreview);
+            m_previewButton = new MenuButton("UI-Test", TogglePreview);
             manager.addButton(m_previewButton);
+
+            // the button must not stay highlighted if the preview is closed by something else
+            manager.menuSelected += OnMenuSelected;
+            manager.menuDeselected += OnMenuDeselected;
         }
 
         //!
@@ -95,27 +114,73 @@ namespace tracer
             base.Dispose();
             if (m_previewButton != null)
             {
+                manager.menuSelected -= OnMenuSelected;
+                manager.menuDeselected -= OnMenuDeselected;
                 manager.removeButton(m_previewButton);
                 m_previewButton = null;
             }
         }
 
         //!
-        //! Closes the current menu and shows the preview menu.
+        //! Closes the preview if it is shown, otherwise closes the current menu and shows the preview.
         //!
-        private void ShowPreview()
+        private void TogglePreview()
         {
-            try
+            if (m_isOpen)
             {
+                // closing resets the state and the button highlight (see OnMenuDeselected)
                 manager.hideMenu();
-            }
-            catch (NullReferenceException)
-            {
-                // the menu creator fails if no menu was shown before, there is nothing to close then
+                return;
             }
 
+            m_isOpening = true;
+            manager.hideMenu();
+            m_isOpening = false;
+
             // the preview is NOT added to the menu selector (no manager.addMenu)
-            manager.showMenu(BuildPreviewMenu());
+            m_previewMenu = BuildPreviewMenu();
+            manager.showMenu(m_previewMenu);
+
+            m_isOpen = true;
+            SetButtonHighlighted(true);
+        }
+
+        //!
+        //! Called when any menu is shown. Another menu replaces the preview.
+        //!
+        private void OnMenuSelected(object sender, MenuTree menu)
+        {
+            if (m_isOpen && menu != m_previewMenu)
+                OnPreviewClosed();
+        }
+
+        //!
+        //! Called when the current menu is closed.
+        //!
+        private void OnMenuDeselected(object sender, EventArgs e)
+        {
+            if (!m_isOpening)
+                OnPreviewClosed();
+        }
+
+        //!
+        //! Resets the state and the highlight of the toolbar button.
+        //!
+        private void OnPreviewClosed()
+        {
+            m_isOpen = false;
+            SetButtonHighlighted(false);
+        }
+
+        //!
+        //! Sets the highlight flag and the color of the toolbar button.
+        //!
+        private void SetButtonHighlighted(bool highlighted)
+        {
+            if (m_previewButton == null)
+                return;
+            m_previewButton.isHighlighted = highlighted;
+            m_previewButton.showHighlighted(highlighted);
         }
 
         //!
@@ -191,10 +256,14 @@ namespace tracer
                     tree.Add(MenuItem.IType.SPACE);
                     return true;
                 case MenuItem.IType.HSPLIT:
-                    tree.Begin(MenuItem.IType.HSPLIT, MenuItem.GenericActionEnum.ONCLICK, () => Helpers.Log("HSPLIT clicked"));
-                    tree.Add("Links");
-                    tree.Add("Rechts");
-                    tree.End();
+                    {
+                        ClassParameter<string> counter = new ClassParameter<string>("HSPLIT: 0 clicks", "HSplitCounter");
+                        int clicks = 0;
+                        tree.Begin(MenuItem.IType.HSPLIT, MenuItem.GenericActionEnum.ONCLICK, () => counter.setValue("HSPLIT: " + (++clicks) + " clicks"));
+                        tree.Add(MenuItem.IType.TEXT, counter);
+                        tree.Add("Rechts");
+                        tree.End();
+                    }
                     return true;
                 case MenuItem.IType.VSPLIT:
                     tree.Begin(MenuItem.IType.VSPLIT);
@@ -203,12 +272,16 @@ namespace tracer
                     tree.End();
                     return true;
                 case MenuItem.IType.PARAMETER:
-                    AbstractParameter parameter = CreateExampleParameter(key);
+                    ClassParameter<string> counterText;
+                    AbstractParameter parameter = CreateExampleParameter(key, out counterText);
                     if (parameter == null)
                         return false;
-                    // parameters are shown as [label, element]
+                    // parameters are shown as [label, element], clickable ones as [click counter, element]
                     tree.Begin(MenuItem.IType.HSPLIT);
-                    tree.Add(parameter.name);
+                    if (counterText != null)
+                        tree.Add(MenuItem.IType.TEXT, counterText);
+                    else
+                        tree.Add(parameter.name);
                     tree.Add(parameter);
                     tree.End();
                     return true;
@@ -218,24 +291,37 @@ namespace tracer
 
         //!
         //! Creates a new example parameter (without parent) for a PARAMETER key.
+        //! The name of a parameter is read only, so the click counter of clickable
+        //! parameters is a separate text parameter.
+        //! @param counterText The text parameter showing the click counter, null if the parameter is not clickable.
         //! @return The parameter or null if the key is unknown.
         //!
-        private AbstractParameter CreateExampleParameter(MenuElementPrefabKey key)
+        private AbstractParameter CreateExampleParameter(MenuElementPrefabKey key, out ClassParameter<string> counterText)
         {
+            counterText = null;
+
             if (key.Variant == MenuElementVariant.RpcButton)
             {
                 if (key.ParameterType != AbstractParameter.ParameterType.INT)
                     return null;
 
+                ClassParameter<string> rpcCounter = new ClassParameter<string>("RPC: 0 clicks", "RpcCounter");
+                int rpcClicks = 0;
                 RPCParameter<int> rpcParameter = new RPCParameter<int>(7, "RPC", null);
-                rpcParameter.setCall(v => Helpers.Log("RPC " + v));
+                rpcParameter.setCall(v => rpcCounter.setValue("RPC: " + (++rpcClicks) + " clicks (value " + v + ")"));
+                counterText = rpcCounter;
                 return rpcParameter;
             }
 
             switch (key.ParameterType)
             {
                 case AbstractParameter.ParameterType.ACTION:
-                    return new ClassParameter<Action>(() => Helpers.Log("Button clicked"), "Button");
+                    {
+                        ClassParameter<string> actionCounter = new ClassParameter<string>("Button: 0 clicks", "ButtonCounter");
+                        int actionClicks = 0;
+                        counterText = actionCounter;
+                        return new ClassParameter<Action>(() => actionCounter.setValue("Button: " + (++actionClicks) + " clicks"), "Button");
+                    }
                 case AbstractParameter.ParameterType.BOOL:
                     return new Parameter<bool>(true, "Bool");
                 case AbstractParameter.ParameterType.INT:
