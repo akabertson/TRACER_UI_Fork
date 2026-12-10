@@ -114,6 +114,15 @@ namespace tracer
                     problems++;
                 }
             }
+
+            // the field template of a VectorInputView must not be part of the same prefab
+            SerializedProperty fieldPrefab = serializedView.FindProperty("m_fieldPrefab");
+            if (fieldPrefab != null && fieldPrefab.objectReferenceValue is Component fieldComponent
+                && fieldComponent.GetComponentInParent<VectorInputView>() != null)
+            {
+                Report(path, "view " + view.GetType().Name + " on '" + view.gameObject.name + "' (key " + key + "): the field prefab is part of the same prefab");
+                problems++;
+            }
             return problems;
         }
 

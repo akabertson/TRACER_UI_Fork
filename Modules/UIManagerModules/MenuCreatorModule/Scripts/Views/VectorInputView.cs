@@ -62,6 +62,13 @@ namespace tracer
                 return;
             }
 
+            // the field template must be its own prefab, otherwise every field would contain this view again
+            if (m_fieldPrefab.GetComponentInParent<VectorInputView>() != null)
+            {
+                Helpers.Log("VectorInputView on '" + name + "': the field prefab must be a separate prefab (e.g. MenuNumberInputField), not a part of this prefab.", Helpers.logMsgType.WARNING);
+                return;
+            }
+
             m_parameter = item.Parameter;
             m_type = m_parameter.tracerType;
 
