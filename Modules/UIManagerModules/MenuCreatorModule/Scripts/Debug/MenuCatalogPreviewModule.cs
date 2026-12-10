@@ -259,7 +259,7 @@ namespace tracer
                     {
                         ClassParameter<string> counter = new ClassParameter<string>("HSPLIT: 0 clicks", "HSplitCounter");
                         int clicks = 0;
-                        tree.Begin(MenuItem.IType.HSPLIT, MenuItem.GenericActionEnum.ONCLICK, () => counter.setValue("HSPLIT: " + (++clicks) + " clicks"));
+                        tree.Begin(MenuItem.IType.HSPLIT, MenuItem.GenericActionEnum.ONCLICK, () => counter.setValue("HSPLIT (Links): " + (++clicks) + " clicks"));
                         tree.Add(MenuItem.IType.TEXT, counter);
                         tree.Add("Rechts");
                         tree.End();
