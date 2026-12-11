@@ -26,15 +26,13 @@ if not go to https://opensource.org/licenses/MIT
 //! @author Simon Spielmann
 //! @author Jonas Trottnow
 //! @author Thomas Krüger
-//! @version 12
-//! @date 10.12.2026
-//! @note new architecture approach - implementing null check
+//! @version 13
+//! @date 11.12.2026
+//! @note step 2B: menus are hosted in the regions of the MenuShellCanvas (fallback: MenuCanvas)
 
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UI;
-using TMPro;
 
 namespace tracer {
     public class MenuCreatorModule : UIManagerModule {
@@ -45,48 +43,42 @@ namespace tracer {
         //!
         public MenuCreatorModule(string name, Manager manager) : base(name, manager) {
         }
-        private DynamicParameterObject m_dynPo = null;
-        //!
-        //! A reference to the previous created menu, null at the beginning.
-        //!
-        private MenuTree m_oldMenu;
-        //!
-        //! Prefab for the Unity canvas object.
-        //!
-        private GameObject m_canvas;
-        //!
-        //! The list containing all UI elemets of the current menu.
-        //!
-        private List<GameObject> m_uiElements;
 
         //!
         //! The prefab catalog (null if it was not found, then always the old way is used).
         //!
         private MenuPrefabCatalog m_catalog;
         //!
-        //! The builder deciding per element between catalog prefab and old way.
+        //! The instantiated shell (null in the legacy mode).
         //!
-        private MenuElementBuilder m_builder;
+        private GameObject m_shell;
         //!
-        //! Flag to warn only once about a canvas prefab without usable MenuCanvasView.
+        //! One controller per region of the shell.
         //!
-        private bool m_canvasViewWarned = false;
+        private readonly Dictionary<MenuRegion, MenuRegionController> m_controllers = new Dictionary<MenuRegion, MenuRegionController>();
+        //!
+        //! The controller of the legacy mode (one MenuCanvas per menu, exclusive). Null while the shell is used.
+        //!
+        private MenuRegionController m_legacyController;
+        //!
+        //! Regions that were already warned about as missing in the shell.
+        //!
+        private readonly HashSet<MenuRegion> m_warnedRegions = new HashSet<MenuRegion>();
 
         //!
         //! Init Function
         //!
         protected override void Init(object sender, EventArgs e) {
-            m_uiElements = new List<GameObject>();
-
-            m_canvas = Resources.Load("Prefabs/MenuCanvas") as GameObject;
-
             m_catalog = Resources.Load<MenuPrefabCatalog>("MenuCreator/DefaultMenuPrefabCatalog");
             if (m_catalog == null)
                 Helpers.Log("MenuPrefabCatalog 'MenuCreator/DefaultMenuPrefabCatalog' not found. All menu elements use the old way.", Helpers.logMsgType.WARNING);
-            m_builder = new MenuElementBuilder(manager, m_catalog, m_uiElements);
+
+            if (!CreateShell())
+                CreateLegacyController();
 
             manager.menuSelected += createMenu;
             manager.menuDeselected += hideMenu;
+            manager.menuHideRequested += hideRequestedMenu;
         }
 
         //!
@@ -100,6 +92,102 @@ namespace tracer {
             base.Dispose();
             manager.menuSelected -= createMenu;
             manager.menuDeselected -= hideMenu;
+            manager.menuHideRequested -= hideRequestedMenu;
+
+            foreach (MenuRegionController controller in m_controllers.Values)
+                controller.Dispose();
+            m_controllers.Clear();
+
+            if (m_legacyController != null) {
+                m_legacyController.Dispose();
+                m_legacyController = null;
+            }
+
+            if (m_shell != null)
+                UnityEngine.Object.Destroy(m_shell);
+            m_shell = null;
+        }
+
+        //!
+        //! Instantiates the shell once and creates a controller per region.
+        //! @return False if there is no usable shell (then the legacy mode is used).
+        //!
+        private bool CreateShell() {
+            GameObject shellPrefab = Resources.Load<GameObject>("Prefabs/MenuShellCanvas");
+            if (shellPrefab == null) {
+                Helpers.Log("Prefab 'Prefabs/MenuShellCanvas' not found. Menus use the old MenuCanvas.", Helpers.logMsgType.WARNING);
+                return false;
+            }
+
+            GameObject framePrefab = Resources.Load<GameObject>("Prefabs/MenuFrame");
+            if (framePrefab == null) {
+                Helpers.Log("Prefab 'Prefabs/MenuFrame' not found. Menus use the old MenuCanvas.", Helpers.logMsgType.WARNING);
+                return false;
+            }
+
+            GameObject shell = GameObject.Instantiate(shellPrefab);
+            MenuShellView shellView = shell.GetComponent<MenuShellView>();
+            if (shellView == null || !shellView.TryGetRegion(MenuRegion.Main, out MenuRegionView mainView)) {
+                Helpers.Log("MenuShellCanvas has no MenuShellView or no region 'Main'. Menus use the old MenuCanvas.", Helpers.logMsgType.WARNING);
+                UnityEngine.Object.Destroy(shell);
+                return false;
+            }
+
+            m_shell = shell;
+            foreach (MenuRegionView regionView in shellView.Regions) {
+                if (regionView == null)
+                    continue;
+                if (m_controllers.ContainsKey(regionView.Region)) {
+                    Helpers.Log("MenuShellCanvas has region '" + regionView.Region + "' more than once. Only the first one is used.", Helpers.logMsgType.WARNING);
+                    continue;
+                }
+                m_controllers.Add(regionView.Region, new MenuRegionController(manager, core, m_catalog, regionView, framePrefab));
+            }
+            return true;
+        }
+
+        //!
+        //! Creates the controller of the legacy mode (own MenuCanvas per menu, exclusive).
+        //!
+        private void CreateLegacyController() {
+            GameObject canvasPrefab = Resources.Load<GameObject>("Prefabs/MenuCanvas");
+            if (canvasPrefab == null)
+                Helpers.Log("Prefab 'Prefabs/MenuCanvas' not found. Menus cannot be shown.", Helpers.logMsgType.WARNING);
+            m_legacyController = new MenuRegionController(manager, core, m_catalog, null, canvasPrefab);
+        }
+
+        //!
+        //! Returns the controller that shows menus of the given region.
+        //! Falls back to Main (with a warning, once per region) if the region does not exist.
+        //!
+        private MenuRegionController getController(MenuRegion region) {
+            // the shell can be gone, e.g. after a scene change
+            if (m_shell == null && m_legacyController == null) {
+                Helpers.Log("MenuShellCanvas is gone. Menus use the old MenuCanvas.", Helpers.logMsgType.WARNING);
+                foreach (MenuRegionController controller in m_controllers.Values)
+                    controller.Dispose();
+                m_controllers.Clear();
+                CreateLegacyController();
+            }
+
+            if (m_legacyController != null)
+                return m_legacyController;
+
+            if (m_controllers.TryGetValue(region, out MenuRegionController found))
+                return found;
+
+            if (m_warnedRegions.Add(region))
+                Helpers.Log("Region '" + region + "' not found in the MenuShellCanvas. Menus for it are shown in 'Main'.", Helpers.logMsgType.WARNING);
+            return m_controllers[MenuRegion.Main];
+        }
+
+        //!
+        //! Returns all controllers (the legacy controller or the ones of the shell).
+        //!
+        private IEnumerable<MenuRegionController> allControllers() {
+            if (m_legacyController != null)
+                return new[] { m_legacyController };
+            return new List<MenuRegionController>(m_controllers.Values);
         }
 
         //!
@@ -109,86 +197,47 @@ namespace tracer {
         //! @param menu A reference to the MenuTree used to create the UI elements of a menu.
         //!
         void createMenu(object sender, MenuTree menu) {
-            destroyMenu();
-
             if (menu == null) {
-                m_oldMenu.visible = false;
+                closeMain();
                 return;
             }
 
-            if (menu.visible && m_oldMenu == menu)
-                menu.visible = false;
-            else {
-                GameObject menuCanvas = GameObject.Instantiate(m_canvas);
-                menuCanvas.GetComponent<Canvas>().sortingOrder = 15;
-                m_uiElements.Add(menuCanvas);
-                GameObject rootPanel;
-                TMP_Text menuTitle;
-                Button closeButton;
-                ScrollRect rect;
-                MenuCanvasView canvasView = menuCanvas.GetComponent<MenuCanvasView>();
-                if (canvasView != null && canvasView.ContentRoot != null && canvasView.ScrollRect != null
-                    && canvasView.Title != null && canvasView.CloseButton != null) {
-                    rootPanel = canvasView.ContentRoot;
-                    menuTitle = canvasView.Title;
-                    closeButton = canvasView.CloseButton;
-                    rect = canvasView.ScrollRect;
-                } else {
-                    if (canvasView != null && !m_canvasViewWarned) {
-                        m_canvasViewWarned = true;
-                        Helpers.Log("MenuCanvasView on the MenuCanvas prefab has empty references. Using the lookups by name.", Helpers.logMsgType.WARNING);
-                    }
-                    rootPanel = menuCanvas.transform.Find("Panel").gameObject;
-                    menuTitle = menuCanvas.transform.FindDeepChild("Text").GetComponent<TextMeshProUGUI>();
-                    closeButton = menuCanvas.transform.FindDeepChild("Button").GetComponent<Button>();
-                    rect = rootPanel.GetComponent<ScrollRect>();
+            // toggle: an open menu is closed again
+            foreach (MenuRegionController controller in allControllers()) {
+                if (controller.IsOpen(menu)) {
+                    controller.Close(menu);
+                    return;
                 }
-                m_dynPo = DynamicParameterObject.Attach(rootPanel);
-                m_builder.SetDynamicParameterObject(m_dynPo);
-                m_uiElements.Add(rootPanel);
-                menuTitle.text = menu.caption;
-                closeButton.onClick.AddListener(() => manager.hideMenu());
-
-                foreach (MenuItem p in menu.Items) {
-                    GameObject gameObject = m_builder.Build(p, rootPanel)[0];
-                    m_uiElements.Add(gameObject);
-                    if (menu.scrollable)
-                        rect.content = gameObject.GetComponent<RectTransform>();
-                    else
-                        GameObject.Destroy(rect.verticalScrollbar.transform.gameObject);
-                }
-                rect.verticalScrollbar.transform.SetAsLastSibling();
-
-                menu.visible = true;
-
             }
-            m_oldMenu = menu;
+
+            getController(menu.region).Open(menu);
         }
 
         //!
-        //! Function to destroy all created UI elements of a menu.
+        //! Closes the menu in Main (the former single menu).
         //!
         private void hideMenu(object sender, EventArgs e) {
-            if(m_oldMenu != null)
-                m_oldMenu.visible = false;
-            destroyMenu();
+            closeMain();
         }
 
         //!
-        //! Function to destroy all created UI elements of a menu.
+        //! Closes the given menu, in whatever region it is shown.
         //!
-        private void destroyMenu() {
-            if (m_builder != null)
-                m_builder.Clear();
+        private void hideRequestedMenu(object sender, MenuTree menu) {
+            foreach (MenuRegionController controller in allControllers())
+                controller.Close(menu);
+        }
 
-            if (m_dynPo != null)
-                core.removeParameterObject(m_dynPo);
-
-            foreach (GameObject uiElement in m_uiElements)
-                UnityEngine.Object.Destroy(uiElement);
-
-            m_uiElements.Clear();
-
+        //!
+        //! Closes the menu in Main. In the legacy mode there is only one menu at all.
+        //!
+        private void closeMain() {
+            if (m_legacyController != null) {
+                m_legacyController.CloseAll();
+                return;
+            }
+            if (m_controllers.TryGetValue(MenuRegion.Main, out MenuRegionController main))
+                main.CloseAll();
         }
     }
 }

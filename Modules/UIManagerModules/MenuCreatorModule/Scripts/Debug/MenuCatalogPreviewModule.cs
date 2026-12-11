@@ -72,11 +72,6 @@ namespace tracer
         private bool m_isOpen = false;
 
         //!
-        //! True while the preview closes the previous menu itself (that must not reset the state).
-        //!
-        private bool m_isOpening = false;
-
-        //!
         //! Constructor
         //! @param name Name of this module
         //! @param manager Reference to the manager of this module
@@ -101,8 +96,7 @@ namespace tracer
             manager.addButton(m_previewButton);
 
             // the button must not stay highlighted if the preview is closed by something else
-            manager.menuSelected += OnMenuSelected;
-            manager.menuDeselected += OnMenuDeselected;
+            manager.menuClosed += OnMenuClosed;
         }
 
         //!
@@ -114,8 +108,7 @@ namespace tracer
             base.Dispose();
             if (m_previewButton != null)
             {
-                manager.menuSelected -= OnMenuSelected;
-                manager.menuDeselected -= OnMenuDeselected;
+                manager.menuClosed -= OnMenuClosed;
                 manager.removeButton(m_previewButton);
                 m_previewButton = null;
             }
@@ -128,14 +121,13 @@ namespace tracer
         {
             if (m_isOpen)
             {
-                // closing resets the state and the button highlight (see OnMenuDeselected)
-                manager.hideMenu();
+                // closing resets the state and the button highlight (see OnMenuClosed)
+                manager.hideMenu(m_previewMenu);
                 return;
             }
 
-            m_isOpening = true;
+            // closes the menu in Main, other regions stay open
             manager.hideMenu();
-            m_isOpening = false;
 
             // the preview is NOT added to the menu selector (no manager.addMenu)
             m_previewMenu = BuildPreviewMenu();
@@ -146,20 +138,11 @@ namespace tracer
         }
 
         //!
-        //! Called when any menu is shown. Another menu replaces the preview.
+        //! Called after any menu was closed. Only the closing of the preview resets the state.
         //!
-        private void OnMenuSelected(object sender, MenuTree menu)
+        private void OnMenuClosed(object sender, MenuTree menu)
         {
-            if (m_isOpen && menu != m_previewMenu)
-                OnPreviewClosed();
-        }
-
-        //!
-        //! Called when the current menu is closed.
-        //!
-        private void OnMenuDeselected(object sender, EventArgs e)
-        {
-            if (!m_isOpening)
+            if (m_isOpen && menu == m_previewMenu)
                 OnPreviewClosed();
         }
 
