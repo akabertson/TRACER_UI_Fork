@@ -411,48 +411,10 @@ namespace tracer
         }
 
         //!
-        //! update canvas scale for all canvases in the scene
+        //! signals the canvases (CanvasScaleFitter, SafeAreaFitter) that the scale factor may have changed
         //!
         private void updateCanvasScales(object sender, float e)
         {
-            CanvasScaler[] canvases = GameObject.FindObjectsOfType<CanvasScaler>();
-
-            foreach (CanvasScaler canvas in canvases)
-            {
-                if (!canvas.gameObject.name.Contains("MenuCanvas"))
-                {
-                    // 0.04f to have default uiScale at 1f
-                    // Max /Min to prevent invalid UI
-                    float physicalDeviceScale = Mathf.Sqrt(Screen.width * Screen.width + Screen.height * Screen.height) / Screen.dpi / 12f;
-                    canvas.scaleFactor = Screen.dpi * 0.04f * Mathf.Min(Mathf.Max(settings.uiScale.value, 0.4f), 3f) * physicalDeviceScale;
-                }
-                if (canvas.transform.GetChild(0).name == "CanvasSafeFrame")
-                {
-                    RectTransform canvasRect = canvas.transform.GetChild(0).GetComponent<RectTransform>();
-                    Rect safeFrame = Screen.safeArea;
-                    if (Screen.orientation == ScreenOrientation.LandscapeLeft)
-                    {
-                        canvasRect.anchoredPosition = new Vector2(safeFrame.x / canvas.scaleFactor, 0f);
-                        canvasRect.sizeDelta = new Vector2((Screen.width - safeFrame.x) / canvas.scaleFactor,
-                                                            Screen.height / canvas.scaleFactor);
-                    }
-                    else if (Screen.orientation == ScreenOrientation.LandscapeRight)
-                    {
-                        canvasRect.anchoredPosition = new Vector2(0f, 0f);
-                        canvasRect.sizeDelta = new Vector2((Screen.width - safeFrame.x) / canvas.scaleFactor,
-                                                            Screen.height / canvas.scaleFactor);
-                    }
-                    else
-                    {
-                        //Desktop
-                        //no safe frame, span entire screen, automatically adjust when window / screen size changes
-                        canvasRect.anchorMin = new Vector2(0f, 0f);
-                        canvasRect.anchorMax = new Vector2(1f, 1f);
-                        canvasRect.anchoredPosition = new Vector2(0f, 0f);
-                    }
-                }
-            }
-
             uiScaleFactorChanged?.Invoke(this, uiScaleFactor);
         }
 
