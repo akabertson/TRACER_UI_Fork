@@ -89,7 +89,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 3287872107851562766}
   m_HandleRect: {fileID: 917380829394056823}
   m_Direction: 2
-  m_Value: 0.5
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -523,7 +523,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81cb482cc597373438fd7ed124eb4d56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.MenuCanvasView
-  m_contentRoot: {fileID: 5331992106523200432}
+  m_contentRoot: {fileID: 3152557888638216840}
   m_scrollRect: {fileID: 8188462519832054507}
   m_title: {fileID: 1738433400578113661}
   m_closeButton: {fileID: 290965618442052037}

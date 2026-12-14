@@ -18,7 +18,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8608826389347529114, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       propertyPath: m_Pivot.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8608826389347529114, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       propertyPath: m_AnchorMax.x
@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8608826389347529114, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 1.56834
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8608826389347529114, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       propertyPath: m_LocalRotation.w
@@ -74,7 +74,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8608826389347529114, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 1.5683594
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8608826389347529114, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -106,7 +106,7 @@ PrefabInstance:
       addedObject: {fileID: 363038985096260722}
     - targetCorrespondingSourceObject: {fileID: 87941045850084030, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
       insertIndex: -1
-      addedObject: {fileID: -4852610854813357143}
+      addedObject: {fileID: 2568978329561029736}
   m_SourcePrefab: {fileID: 100100000, guid: d03a3c5bdee2f6946a3fc837c7d213a3, type: 3}
 --- !u!1 &692484562064454266 stripped
 GameObject:
@@ -151,7 +151,7 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!114 &-4852610854813357143
+--- !u!114 &2568978329561029736
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -164,4 +164,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 0
-  m_VerticalFit: 1
+  m_VerticalFit: 2
