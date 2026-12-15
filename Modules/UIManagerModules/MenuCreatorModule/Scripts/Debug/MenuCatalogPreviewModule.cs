@@ -35,9 +35,10 @@ namespace tracer
 {
     //!
     //! Debug module (editor and development builds only). Adds the toolbar button
-    //! "UI-Test". A click closes the current menu and shows a generated menu that
-    //! contains one example of every entry of the MenuPrefabCatalog and of every
-    //! known key that is missing in the catalog (those use the old way).
+    //! "UI-Test". A click shows a control menu in the region Bottom (see MenuRegionTestController).
+    //! One of its buttons opens a generated menu in Main that contains one example of every
+    //! entry of the MenuPrefabCatalog and of every known key that is missing in the catalog
+    //! (those use the old way).
     //!
     public class MenuCatalogPreviewModule : UIManagerModule
     {
@@ -62,12 +63,17 @@ namespace tracer
         private MenuPrefabCatalog m_catalog;
 
         //!
-        //! The currently shown preview menu (null if none was shown yet).
+        //! The currently shown control menu (null if none was shown yet).
         //!
-        private MenuTree m_previewMenu;
+        private MenuTree m_controlMenu;
 
         //!
-        //! True while the preview menu is shown.
+        //! Opens and closes the placeholder menus of the control menu.
+        //!
+        private MenuRegionTestController m_testController;
+
+        //!
+        //! True while the control menu is shown.
         //!
         private bool m_isOpen = false;
 
@@ -92,6 +98,8 @@ namespace tracer
             // same catalog as the MenuCreatorModule uses
             m_catalog = Resources.Load<MenuPrefabCatalog>("MenuCreator/DefaultMenuPrefabCatalog");
 
+            m_testController = new MenuRegionTestController(manager, BuildPreviewMenu);
+
             m_previewButton = new MenuButton("UI-Test", TogglePreview);
             manager.addButton(m_previewButton);
 
@@ -109,40 +117,41 @@ namespace tracer
             if (m_previewButton != null)
             {
                 manager.menuClosed -= OnMenuClosed;
-                manager.removeButton(m_previewButton);
+                m_testController.Dispose();
+                m_testController = null;
+
+                // the button is not removed from the manager: Dispose runs while the core is
+                // destroyed, the toolbar is already gone and would be rebuilt on a destroyed canvas
                 m_previewButton = null;
             }
         }
 
         //!
-        //! Closes the preview if it is shown, otherwise closes the current menu and shows the preview.
+        //! Closes the control menu if it is shown, otherwise shows it (region Bottom).
         //!
         private void TogglePreview()
         {
             if (m_isOpen)
             {
                 // closing resets the state and the button highlight (see OnMenuClosed)
-                manager.hideMenu(m_previewMenu);
+                manager.hideMenu(m_controlMenu);
                 return;
             }
 
-            // closes the menu in Main, other regions stay open
-            manager.hideMenu();
+            // the control menu is NOT added to the menu selector (no manager.addMenu)
+            m_controlMenu = m_testController.BuildControlMenu();
+            manager.showMenu(m_controlMenu);
 
-            // the preview is NOT added to the menu selector (no manager.addMenu)
-            m_previewMenu = BuildPreviewMenu();
-            manager.showMenu(m_previewMenu);
-
-            m_isOpen = true;
-            SetButtonHighlighted(true);
+            m_isOpen = m_controlMenu.visible;
+            SetButtonHighlighted(m_isOpen);
         }
 
         //!
-        //! Called after any menu was closed. Only the closing of the preview resets the state.
+        //! Called after any menu was closed. Only the closing of the control menu resets the state.
         //!
         private void OnMenuClosed(object sender, MenuTree menu)
         {
-            if (m_isOpen && menu == m_previewMenu)
+            if (m_isOpen && menu == m_controlMenu)
                 OnPreviewClosed();
         }
 
@@ -173,6 +182,7 @@ namespace tracer
         {
             MenuTree tree = new MenuTree();
             tree.caption = "Catalog Preview";
+            tree.key = "uitest.catalog";
             tree.scrollable = true;
 
             tree.Begin(MenuItem.IType.VSPLIT);
