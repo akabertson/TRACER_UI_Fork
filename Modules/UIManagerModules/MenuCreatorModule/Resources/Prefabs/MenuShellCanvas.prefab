@@ -471,6 +471,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3468741487003083063}
   - component: {fileID: 5821982669012731419}
+  - component: {fileID: 7296827054989897417}
   m_Layer: 5
   m_Name: Area 6
   m_TagString: Untagged
@@ -517,3 +518,15 @@ MonoBehaviour:
   m_collapsible: 0
   m_startCollapsed: 0
   m_collapsedContent: {fileID: 0}
+--- !u!114 &7296827054989897417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9036316654454317041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb1127214cbfbc7418bff0aa59b49bf0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.FloatingMenuArranger
