@@ -98,8 +98,9 @@ namespace tracer
                 return false;
 
             bool legacy = IsLegacy;
+            // a menu that is replaced is closed at once, without animation
             if (legacy || !m_regionView.AllowMultiple)
-                CloseAll();
+                CloseAll(false);
 
             GameObject framePrefab = (!legacy && m_regionView.FramePrefab != null) ? m_regionView.FramePrefab : m_defaultFramePrefab;
             if (framePrefab == null)
@@ -136,24 +137,49 @@ namespace tracer
 
         //!
         //! Closes a menu of this controller (nothing happens if it is not open here).
+        //! The closing animation of the frame is played, if the frame has one.
         //!
         public void Close(MenuTree tree)
         {
             MenuInstance instance = Find(tree);
             if (instance != null)
-                Close(instance);
+                Close(instance, true);
         }
 
         //!
         //! Closes all menus of this controller.
+        //! @param animated False closes at once, also frames that are just playing the closing animation.
         //!
-        public void CloseAll()
+        public void CloseAll(bool animated = true)
         {
             foreach (MenuInstance instance in new List<MenuInstance>(m_instances))
-                Close(instance);
+                Close(instance, animated);
         }
 
-        private void Close(MenuInstance instance)
+        private void Close(MenuInstance instance, bool animated)
+        {
+            if (!m_instances.Contains(instance))
+                return;
+
+            if (instance.IsClosing)
+            {
+                // already closing: nothing to do, unless it has to be finished at once
+                if (animated)
+                    return;
+                instance.CancelAnimatedClose();
+            }
+            else if (animated && instance.BeginAnimatedClose(() => Finish(instance)))
+            {
+                return;
+            }
+
+            Finish(instance);
+        }
+
+        //!
+        //! Completes the closing: the menu is removed, cleaned up and reported as closed.
+        //!
+        private void Finish(MenuInstance instance)
         {
             if (!m_instances.Remove(instance))
                 return;
@@ -172,7 +198,7 @@ namespace tracer
             {
                 if (instance.Frame == e.Frame)
                 {
-                    Close(instance);
+                    Close(instance, true);
                     return;
                 }
             }

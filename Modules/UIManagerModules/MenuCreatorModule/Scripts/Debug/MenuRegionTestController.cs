@@ -54,6 +54,8 @@ namespace tracer
         private MenuTree m_leftMenu;
         private MenuTree m_rightMenu;
         private MenuTree m_topMenu;
+        private MenuTree m_fixedFloatingMenu;
+        private int m_fixedFloatingOpened = 0;
         private ClassParameter<string> m_filterStatus;
         private int m_floatingCounter = 0;
 
@@ -97,6 +99,7 @@ namespace tracer
             tree.Add(new ClassParameter<Action>(ToggleMain2, "Test 2 (Main)"));
             tree.Add(new ClassParameter<Action>(ToggleSelection, "Selection (L/R)"));
             tree.Add(new ClassParameter<Action>(ToggleFilter, "Filter (Top)"));
+            tree.Add(new ClassParameter<Action>(ToggleFixedFloating, "Floating (fixed)"));
             tree.Add(new ClassParameter<Action>(AddFloating, "New Floating"));
             tree.Add(new ClassParameter<Action>(CloseFloating, "Close Floating"));
             tree.Add(new ClassParameter<Action>(m_manager.resetWindowPositions, "Reset Positions"));
@@ -133,6 +136,29 @@ namespace tracer
             Toggle(ref m_topMenu, BuildFilterMenu, MenuRegion.Top);
         }
 
+        private void ToggleFixedFloating()
+        {
+            Toggle(ref m_fixedFloatingMenu, BuildFixedFloatingMenu, MenuRegion.Floating);
+        }
+
+        //!
+        //! Builds the one floating menu that is opened and closed again by its button.
+        //! It always has the same key, so its stored position is always the same.
+        //!
+        private MenuTree BuildFixedFloatingMenu()
+        {
+            MenuTree tree = new MenuTree();
+            tree.caption = "Floating (fixed)";
+            tree.key = "uitest.floating.fixed";
+            tree.region = MenuRegion.Floating;
+
+            tree.Begin(MenuItem.IType.VSPLIT);
+            tree.Add("Always the same window.", true);
+            tree.Add("Opened: " + (++m_fixedFloatingOpened) + " times");
+            tree.End();
+            return tree;
+        }
+
         //!
         //! Opens a new floating menu with a counter button.
         //!
@@ -156,7 +182,7 @@ namespace tracer
         }
 
         //!
-        //! Closes all floating menus.
+        //! Closes all floating menus (also the fixed one).
         //!
         private void CloseFloating()
         {
@@ -165,6 +191,9 @@ namespace tracer
 
             m_floatingMenus.Clear();
             m_floatingCounter = 0;
+
+            if (m_fixedFloatingMenu != null && m_fixedFloatingMenu.visible)
+                m_manager.hideMenu(m_fixedFloatingMenu);
         }
 
         //!

@@ -61,6 +61,8 @@ namespace tracer
             m_arranger = GetComponentInParent<FloatingMenuArranger>();
             if (m_arranger == null)
                 Warn("No FloatingMenuArranger found for '" + name + "'. The frame is moved freely.");
+            else if (m_arranger.IsBusy)
+                return;
 
             if (!TryGetLocalPoint(eventData, out Vector2 point))
                 return;
@@ -78,7 +80,7 @@ namespace tracer
             Vector2 desired = point - m_grabOffset;
             Vector2 delta = desired - (Vector2)m_frame.localPosition;
 
-            if (m_arranger != null && m_arranger.TryMove(m_frame, delta))
+            if (m_arranger != null && m_arranger.TryMove(m_frame, delta, transform as RectTransform))
                 return;
 
             m_frame.localPosition = new Vector3(desired.x, desired.y, m_frame.localPosition.z);

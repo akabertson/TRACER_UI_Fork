@@ -27,6 +27,7 @@ if not go to https://opensource.org/licenses/MIT
 //! @version 0
 //! @date 11.12.2026
 
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
@@ -46,6 +47,8 @@ namespace tracer
         private readonly List<GameObject> m_uiElements = new List<GameObject>();
         private readonly MenuElementBuilder m_builder;
 
+        private readonly MenuFrameAnimator m_animator;
+
         private DynamicParameterObject m_dynPo = null;
         private UnityAction m_closeAction = null;
         private bool m_closed = false;
@@ -56,6 +59,8 @@ namespace tracer
         public string Key { get; }
         //! The frame (MenuFrame in the shell, MenuCanvas root in the legacy mode).
         public RectTransform Frame { get; }
+        //! True while the closing animation of the frame is playing.
+        public bool IsClosing { get; private set; }
 
         //!
         //! Checks a frame object for a MenuCanvasView with all references set.
@@ -87,6 +92,7 @@ namespace tracer
             Tree = tree;
             Key = string.IsNullOrEmpty(tree.key) ? tree.caption : tree.key;
             Frame = view.GetComponent<RectTransform>();
+            m_animator = view.GetComponent<MenuFrameAnimator>();
             m_builder = new MenuElementBuilder(manager, catalog, m_uiElements);
         }
 
@@ -146,6 +152,29 @@ namespace tracer
         }
 
         //!
+        //! Starts the closing animation of the frame.
+        //! @param onDone Called when the animation has finished.
+        //! @return False if the frame has no (enabled) closing animation. Nothing was started then.
+        //!
+        public bool BeginAnimatedClose(Action onDone)
+        {
+            if (m_closed || IsClosing || m_animator == null || !m_animator.TryPlayClosing(onDone))
+                return false;
+            IsClosing = true;
+            return true;
+        }
+
+        //!
+        //! Stops the closing animation without calling its onDone callback.
+        //!
+        public void CancelAnimatedClose()
+        {
+            if (IsClosing && m_animator != null)
+                m_animator.StopClosing();
+            IsClosing = false;
+        }
+
+        //!
         //! Cleans up everything: builder, parameter object and the frame.
         //!
         public void Close()
@@ -153,6 +182,7 @@ namespace tracer
             if (m_closed)
                 return;
             m_closed = true;
+            IsClosing = false;
 
             if (m_closeAction != null && m_view != null && m_view.CloseButton != null)
                 m_view.CloseButton.onClick.RemoveListener(m_closeAction);
