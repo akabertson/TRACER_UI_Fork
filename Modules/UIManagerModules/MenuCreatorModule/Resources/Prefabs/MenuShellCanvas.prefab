@@ -34,7 +34,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 45, y: -40}
+  m_SizeDelta: {x: 300, y: -200}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &3828892956583250739
 MonoBehaviour:
@@ -89,8 +89,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -100, y: -60}
+  m_AnchoredPosition: {x: 0, y: -25}
+  m_SizeDelta: {x: -800, y: -250}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7596529912227297004
 MonoBehaviour:
@@ -146,7 +146,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -40, y: 15}
+  m_SizeDelta: {x: -40, y: 100}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &4635139829224405512
 MonoBehaviour:
@@ -181,6 +181,7 @@ GameObject:
   - component: {fileID: 3080755797923072618}
   - component: {fileID: 7645873536800589279}
   - component: {fileID: 8949800963144150072}
+  - component: {fileID: 8411950152330329535}
   m_Layer: 5
   m_Name: MenuShellCanvas
   m_TagString: Untagged
@@ -260,7 +261,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 1
+  m_UiScaleMode: 0
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 200, y: 200}
@@ -291,6 +292,19 @@ MonoBehaviour:
   - {fileID: 8699040437231426832}
   - {fileID: 4635139829224405512}
   - {fileID: 5821982669012731419}
+--- !u!114 &8411950152330329535
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6070807233195977617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8c5fcbcbb16317439862ad59159543b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::tracer.CanvasScaleFitter
+  m_applyUiScale: 1
 --- !u!1 &6538634786171669404
 GameObject:
   m_ObjectHideFlags: 0
@@ -325,7 +339,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -40, y: 15}
+  m_SizeDelta: {x: -40, y: 100}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &8699040437231426832
 MonoBehaviour:
@@ -356,6 +370,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2164757273956661904}
+  - component: {fileID: 298486327799381309}
   m_Layer: 5
   m_Name: SafeFrame
   m_TagString: Untagged
@@ -388,6 +403,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -8, y: -4.5}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &298486327799381309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7260224046254927863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5dfb6354e6f7bb4fb851a52b070b249, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::tracer.SafeAreaFitter
+  m_left: 1
+  m_right: 1
+  m_top: 0
+  m_bottom: 0
 --- !u!1 &7388451524252196845
 GameObject:
   m_ObjectHideFlags: 0
@@ -422,7 +453,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 45, y: -40}
+  m_SizeDelta: {x: 300, y: -200}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &6491715259674347962
 MonoBehaviour:

@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1330972560795611457}
   - component: {fileID: 1207665580955300545}
   - component: {fileID: -7011785158899329790}
+  - component: {fileID: 8787799953175239704}
   m_Layer: 5
   m_Name: MenuSelectorCanvas
   m_TagString: Untagged
@@ -33,7 +34,6 @@ RectTransform:
   m_Children:
   - {fileID: 4109422584608515449}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -57,6 +57,7 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 1
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
@@ -102,6 +103,19 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 100
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 0
+--- !u!114 &8787799953175239704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1871700158539269837}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8c5fcbcbb16317439862ad59159543b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::tracer.CanvasScaleFitter
+  m_applyUiScale: 1
 --- !u!1 &5829400184562289916
 GameObject:
   m_ObjectHideFlags: 0
@@ -112,6 +126,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4109422584608515449}
   - component: {fileID: 724254931659679444}
+  - component: {fileID: 3737462600207469688}
   m_Layer: 5
   m_Name: CanvasSafeFrame
   m_TagString: Untagged
@@ -132,7 +147,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4801908960884409402}
-  m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -147,3 +161,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5829400184562289916}
   m_CullTransparentMesh: 1
+--- !u!114 &3737462600207469688
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5829400184562289916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c5dfb6354e6f7bb4fb851a52b070b249, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::tracer.SafeAreaFitter
+  m_left: 1
+  m_right: 1
+  m_top: 0
+  m_bottom: 0

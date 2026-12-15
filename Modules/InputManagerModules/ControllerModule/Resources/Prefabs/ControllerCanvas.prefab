@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1261256856794079003}
   - component: {fileID: 2127539565921019569}
   - component: {fileID: 2182748693485956810}
+  - component: {fileID: 2281065828472831676}
   m_Layer: 5
   m_Name: ControllerCanvas
   m_TagString: Untagged
@@ -102,6 +103,19 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &2281065828472831676
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 417821871774375235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8c5fcbcbb16317439862ad59159543b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Core::tracer.CanvasScaleFitter
+  m_applyUiScale: 1
 --- !u!1 &1462923999335030710
 GameObject:
   m_ObjectHideFlags: 0
