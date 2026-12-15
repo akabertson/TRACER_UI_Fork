@@ -162,7 +162,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.MenuRegionView
   m_region: 4
   m_contentRoot: {fileID: 3833332153417021539}
-  m_framePrefab: {fileID: 0}
+  m_framePrefab: {fileID: 2393305301349872558, guid: ea980f637d60be143893accc52fc41b2, type: 3}
   m_allowMultiple: 0
   m_closable: 0
   m_collapsible: 0
@@ -181,7 +181,6 @@ GameObject:
   - component: {fileID: 3080755797923072618}
   - component: {fileID: 7645873536800589279}
   - component: {fileID: 8949800963144150072}
-  - component: {fileID: 8411950152330329535}
   m_Layer: 5
   m_Name: MenuShellCanvas
   m_TagString: Untagged
@@ -292,19 +291,6 @@ MonoBehaviour:
   - {fileID: 8699040437231426832}
   - {fileID: 4635139829224405512}
   - {fileID: 5821982669012731419}
---- !u!114 &8411950152330329535
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6070807233195977617}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a8c5fcbcbb16317439862ad59159543b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Core::tracer.CanvasScaleFitter
-  m_applyUiScale: 1
 --- !u!1 &6538634786171669404
 GameObject:
   m_ObjectHideFlags: 0
@@ -355,7 +341,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.MenuRegionView
   m_region: 3
   m_contentRoot: {fileID: 4893431830627014479}
-  m_framePrefab: {fileID: 0}
+  m_framePrefab: {fileID: 2393305301349872558, guid: ea980f637d60be143893accc52fc41b2, type: 3}
   m_allowMultiple: 0
   m_closable: 0
   m_collapsible: 0
@@ -525,7 +511,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.MenuRegionView
   m_region: 5
   m_contentRoot: {fileID: 3468741487003083063}
-  m_framePrefab: {fileID: 0}
+  m_framePrefab: {fileID: 2393305301349872558, guid: 575fdf593e199654fbce6bf704c696cf, type: 3}
   m_allowMultiple: 1
   m_closable: 1
   m_collapsible: 0
