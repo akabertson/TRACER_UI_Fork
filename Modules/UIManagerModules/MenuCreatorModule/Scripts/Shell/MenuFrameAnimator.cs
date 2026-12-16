@@ -185,7 +185,7 @@ namespace tracer
                 scrollRect.verticalScrollbar.gameObject.SetActive(false);
             if (scrollRect.horizontalScrollbar != null)
                 scrollRect.horizontalScrollbar.gameObject.SetActive(false);
-            m_view.Title.textOverflowMode = TextOverflowModes.Truncate;
+            m_view.Title.overflowMode = TextOverflowModes.Truncate;
 
             // 1. scroll view: its lower edge moves up until it has no height
             Vector2 scrollOffset = scrollView.offsetMin;

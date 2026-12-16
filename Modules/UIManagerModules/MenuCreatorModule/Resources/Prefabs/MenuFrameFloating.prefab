@@ -285,6 +285,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2003151878617200453}
   - component: {fileID: 2905886010861258889}
+  - component: {fileID: 170029911233309664}
   m_Layer: 5
   m_Name: MenuFrameFloating
   m_TagString: Untagged
@@ -329,6 +330,26 @@ MonoBehaviour:
   m_scrollRect: {fileID: 1482851920442121383}
   m_title: {fileID: 7391199224566630320}
   m_closeButton: {fileID: 8419426243266308492}
+--- !u!114 &170029911233309664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2393305301349872558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a87a437df347cc40a4bbed92612c7f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MenuCreatorModuleAssembly::tracer.MenuFrameAnimator
+  m_view: {fileID: 2905886010861258889}
+  m_titleBar: {fileID: 2043384384084687282}
+  m_animateClosing: 1
+  m_closeDuration: 0.35
+  m_feedback: 1
+  m_feedbackAlpha: 0.2
+  m_feedbackScale: 0.85
+  m_feedbackDuration: 0.2
 --- !u!1 &3108014372015419040
 GameObject:
   m_ObjectHideFlags: 0
